@@ -604,15 +604,16 @@ function TextRenderer() constructor
 			}
 			
 			_string = string(_string);
-			var _glyph = font_get_info(_font.ID).glyphs;
+			var _font_data = font_get_info(_font.ID);
+			var _glyph = _font_data.glyphs;
 			var _signedDistanceField_spread = (_font.signedDistanceFieldSpread ?? 0);
 			var _align_multiplier = _align.getMultiplier();
 			var _origin_absolute_x = round(_location.x);
 			var _origin_absolute_y = round(_location.y);
-			var _origin_x = (_origin_absolute_x - (_signedDistanceField_spread *
-												   _scale_multiplier.x));
-			var _origin_y = (_origin_absolute_y - (_signedDistanceField_spread *
-												   _scale_multiplier.y));
+			var _origin_x = (_origin_absolute_x -
+							 (_signedDistanceField_spread * _scale_multiplier.x));
+			var _origin_y = (_origin_absolute_y -  ((_signedDistanceField_spread +
+							 _font_data.ascenderOffset) * _scale_multiplier.y));
 			var _location_x = _origin_x;
 			var _location_y = _origin_y;
 			var _angle_dcos = dcos(_angle_value);
